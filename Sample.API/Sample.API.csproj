@@ -18,4 +18,9 @@
     <ProjectReference Include="..\Sample.Infrastructure\Sample.Infrastructure.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <!-- Permet aux tests d'appeler GlobalExceptionHandler.Classify (internal) -->
+    <InternalsVisibleTo Include="Sample.API.Tests" />
+  </ItemGroup>
+
 </Project>

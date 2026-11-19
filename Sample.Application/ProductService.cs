@@ -5,7 +5,7 @@ using System.Text;
 
 namespace Sample.Application
 {
-    public class ProductService
+    public class ProductService : IProductService
     {
         private readonly IProductRepository _productRepository;
 
