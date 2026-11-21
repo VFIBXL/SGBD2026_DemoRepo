@@ -6,4 +6,19 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <PackageReference Include="Dapper" Version="2.1.100" />
+    <PackageReference Include="Microsoft.Data.SqlClient" Version="7.1.1" />
+    <PackageReference Include="Microsoft.Extensions.Options" Version="10.0.0" />
+  </ItemGroup>
+
+  <!-- Les fichiers .sql sont compilés DANS la DLL : lus par BaseRepo.LoadFileFromAssembly -->
+  <ItemGroup>
+    <EmbeddedResource Include="Authors\*.sql" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\PubsCourse.Application\PubsCourse.Application.csproj" />
+  </ItemGroup>
+
 </Project>
