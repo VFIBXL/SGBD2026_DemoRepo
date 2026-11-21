@@ -18,8 +18,4 @@
     <PackageReference Include="Microsoft.Extensions.Options.ConfigurationExtensions" Version="10.0.14" />
   </ItemGroup>
 
-  <ItemGroup>
-    <ProjectReference Include="..\Sample.Application\Sample.Application.csproj" />
-  </ItemGroup>
-
 </Project>
