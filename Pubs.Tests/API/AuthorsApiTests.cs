@@ -123,6 +123,18 @@ public class AuthorsApiTests : IClassFixture<WebApplicationFactory<Program>>
     }
 
     [Fact]
+    public async Task Post_without_last_name_returns_400_with_specific_message()
+    {
+        var request = TestData.ValidRequest() with { LastName = "" };
+
+        var response = await _client.PostAsJsonAsync(Url, request);
+
+        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+        Assert.Equal("Le nom de l'auteur est obligatoire.", (await ReadProblemAsync(response)).Detail);
+        _repo.VerifyNoOtherCalls();
+    }
+
+    [Fact]
     public async Task Post_duplicate_returns_409()
     {
         _repo.Setup(r => r.ExistsAsync(TestData.WhiteId, It.IsAny<CancellationToken>())).ReturnsAsync(true);

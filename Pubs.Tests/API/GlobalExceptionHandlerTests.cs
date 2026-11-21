@@ -14,6 +14,7 @@ public class GlobalExceptionHandlerTests
     public static TheoryData<Exception, int> Cases => new()
     {
         { new DomainException("x"),                    StatusCodes.Status400BadRequest },
+        { new InvalidLastNameException(""),            StatusCodes.Status400BadRequest }, // sous-classe → même règle
         { new NotFoundException("Author", "1"),        StatusCodes.Status404NotFound },
         { new ConflictException("x"),                  StatusCodes.Status409Conflict },
         { new DataStoreUnavailableException("x"),      StatusCodes.Status503ServiceUnavailable },

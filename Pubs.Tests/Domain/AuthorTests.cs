@@ -66,17 +66,43 @@ public class AuthorTests
     }
 
     [Theory]
+    [InlineData(null)]
     [InlineData("")]
     [InlineData("  ")]
-    public void Create_without_last_name_throws(string lastName)
+    public void Create_without_last_name_throws_InvalidLastNameException(string? lastName)
     {
-        Assert.Throws<DomainException>(() => CreateWith(lastName: lastName));
+        var ex = Assert.Throws<InvalidLastNameException>(() => CreateWith(lastName: lastName!));
+
+        Assert.Equal(lastName, ex.LastName);
+        Assert.Equal("Le nom de l'auteur est obligatoire.", ex.Message);
     }
 
     [Fact]
-    public void Create_with_last_name_longer_than_40_throws()
+    public void Create_with_last_name_longer_than_40_throws_InvalidLastNameException()
     {
-        Assert.Throws<DomainException>(() => CreateWith(lastName: new string('x', 41)));
+        var tooLong = new string('x', 41);
+
+        var ex = Assert.Throws<InvalidLastNameException>(() => CreateWith(lastName: tooLong));
+
+        Assert.Equal(tooLong, ex.LastName);
+        Assert.Equal("Le nom de l'auteur fait 41 caractères (maximum 40).", ex.Message);
+    }
+
+    [Fact]
+    public void InvalidLastNameException_is_a_DomainException()
+    {
+        // C'est ce qui permet au GlobalExceptionHandler de la traduire en 400 sans modification.
+        var ex = Assert.ThrowsAny<DomainException>(() => CreateWith(lastName: ""));
+
+        Assert.IsType<InvalidLastNameException>(ex);
+    }
+
+    [Fact]
+    public void Other_rules_still_throw_a_plain_DomainException()
+    {
+        var ex = Assert.Throws<DomainException>(() => CreateWith(id: "abc")); // Throws = type EXACT
+
+        Assert.IsNotType<InvalidLastNameException>(ex);
     }
 
     [Fact]

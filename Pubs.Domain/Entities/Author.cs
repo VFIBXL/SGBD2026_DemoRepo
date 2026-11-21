@@ -47,8 +47,8 @@ public partial class Author
         if (string.IsNullOrWhiteSpace(id) || !IdFormat().IsMatch(id))
             throw new DomainException("au_id doit respecter le format 999-99-9999.");
 
-        if (string.IsNullOrWhiteSpace(lastName) || lastName.Length > 40)
-            throw new DomainException("Le nom est obligatoire (40 caractères max).");
+        if (string.IsNullOrWhiteSpace(lastName) || lastName.Length > InvalidLastNameException.MaxLength)
+            throw new InvalidLastNameException(lastName);
 
         if (string.IsNullOrWhiteSpace(firstName) || firstName.Length > 20)
             throw new DomainException("Le prénom est obligatoire (20 caractères max).");
