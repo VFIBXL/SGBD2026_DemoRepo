@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <!-- Couche INFRASTRUCTURE : la SEULE qui connaît Dapper et SQL Server. -->
+  <ItemGroup>
+    <ProjectReference Include="..\Pubs.Application\Pubs.Application.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Dapper" Version="2.1.100" />
+    <PackageReference Include="Microsoft.Data.SqlClient" Version="7.1.1" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.Abstractions" Version="10.0.0" />
+  </ItemGroup>
+
+  <!-- Les requêtes et scripts SQL sont des fichiers .sql (coloration, lisibles par un DBA...)
+       EMBARQUÉS dans la DLL : rien à déployer à côté, lus via EmbeddedSql.Load(...). -->
+  <ItemGroup>
+    <EmbeddedResource Include="SQL\Authors\*.sql" />
+    <EmbeddedResource Include="SQL\Schema\*.sql" />
+    <!-- Script sqlcmd d'installation manuelle : pas embarqué (contient GO et :r) -->
+    <None Include="SQL\create-pubs-demo.sql" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,46 @@
+@Pubs = http://localhost:5240
+
+### 200 - Tous les auteurs
+GET {{Pubs}}/api/authors
+
+### 200 - Un auteur avec la liste de ses livres (Dapper multi-mapping)
+GET {{Pubs}}/api/authors/213-46-8915
+
+### 200 - Un auteur sans livre (titles = [])
+GET {{Pubs}}/api/authors/341-22-1782
+
+### 404 - Auteur inexistant (NotFoundException)
+GET {{Pubs}}/api/authors/999-99-9999
+
+### 201 - Création
+POST {{Pubs}}/api/authors
+Content-Type: application/json
+
+{
+  "id": "111-22-3333",
+  "lastName": "Doe",
+  "firstName": "Jane",
+  "phone": "02 123 45 67",
+  "city": "Woluwe",
+  "state": "BX",
+  "zip": "12000",
+  "contract": true
+}
+
+### 400 - au_id au mauvais format (DomainException)
+POST {{Pubs}}/api/authors
+Content-Type: application/json
+
+{ "id": "abc", "lastName": "X", "firstName": "Y", "contract": false }
+
+### 409 - Doublon (ConflictException levée par le use case)
+POST {{Pubs}}/api/authors
+Content-Type: application/json
+
+{ "id": "172-32-1176", "lastName": "White", "firstName": "Johnson", "contract": true }
+
+### 409 - Suppression d'un auteur qui a des livres (FK 547 traduite par l'Infrastructure)
+DELETE {{Pubs}}/api/authors/213-46-8915
+
+### 204 - Suppression d'un auteur sans livre
+DELETE {{Pubs}}/api/authors/111-22-3333

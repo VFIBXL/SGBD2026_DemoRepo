@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.12" />
+  </ItemGroup>
+
+  <!-- Permet aux tests d'appeler GlobalExceptionHandler.Classify (internal) -->
+  <ItemGroup>
+    <InternalsVisibleTo Include="Pubs.Tests" />
+  </ItemGroup>
+
+  <!-- L'API référence l'Infrastructure UNIQUEMENT pour brancher la DI dans Program.cs. -->
+  <ItemGroup>
+    <ProjectReference Include="..\Pubs.Application\Pubs.Application.csproj" />
+    <ProjectReference Include="..\Pubs.Infrastructure\Pubs.Infrastructure.csproj" />
+  </ItemGroup>
+
+</Project>

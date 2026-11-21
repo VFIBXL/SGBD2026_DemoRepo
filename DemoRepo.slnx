@@ -7,4 +7,11 @@
   <Project Path="Sample.Domain.Tests/Sample.Domain.Tests.csproj" />
   <Project Path="Sample.Application.Tests/Sample.Application.Tests.csproj" />
   <Project Path="Sample.Infrastructure.Tests/Sample.Infrastructure.Tests.csproj" />
+  <Folder Name="/Pubs/">
+    <Project Path="Pubs.Domain/Pubs.Domain.csproj" />
+    <Project Path="Pubs.Application/Pubs.Application.csproj" />
+    <Project Path="Pubs.Infrastructure/Pubs.Infrastructure.csproj" />
+    <Project Path="Pubs.API/Pubs.API.csproj" />
+    <Project Path="Pubs.Tests/Pubs.Tests.csproj" />
+  </Folder>
 </Solution>
